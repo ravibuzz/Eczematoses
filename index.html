@@ -1,0 +1,528 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Simulado Interativo: Eczematoses e Dermatites</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600;700&display=swap');
+        body { font-family: 'Inter', sans-serif; }
+        .option-btn:disabled { cursor: not-allowed; }
+        .correct { background-color: #d1fae5 !important; border-color: #10b981 !important; color: #065f46 !important; }
+        .incorrect { background-color: #fee2e2 !important; border-color: #ef4444 !important; color: #991b1b !important; }
+        .explanation-box { transition: all 0.3s ease-in-out; }
+    </style>
+</head>
+<body class="bg-slate-50 min-h-screen">
+
+    <!-- Header -->
+    <header class="bg-indigo-700 text-white py-8 px-4 shadow-lg mb-8">
+        <div class="max-w-4xl mx-auto">
+            <h1 class="text-3xl font-bold mb-2">Simulado: Eczematoses</h1>
+            <p class="text-indigo-100 italic">Preparatório para Residência Médica, ENARE e ENAMED</p>
+        </div>
+    </header>
+
+    <main class="max-w-4xl mx-auto px-4 pb-20">
+        <!-- Progress Bar -->
+        <div id="progress-container" class="mb-6">
+            <div class="flex justify-between items-center mb-2">
+                <span class="text-sm font-medium text-slate-600" id="progress-text">Questão 1 de 18</span>
+                <span class="text-sm font-medium text-slate-600" id="score-text">Acertos: 0</span>
+            </div>
+            <div class="w-full bg-slate-200 rounded-full h-2.5">
+                <div id="progress-bar" class="bg-indigo-600 h-2.5 rounded-full" style="width: 5.55%"></div>
+            </div>
+        </div>
+
+        <!-- Quiz Container -->
+        <div id="quiz-card" class="bg-white rounded-xl shadow-md p-6 md:p-8 mb-6 border border-slate-200">
+            <div id="category-tag" class="inline-block px-3 py-1 rounded-full bg-indigo-100 text-indigo-700 text-xs font-bold uppercase mb-4 tracking-wider"></div>
+            
+            <div id="question-content">
+                <p id="question-text" class="text-lg text-slate-800 font-semibold mb-6 leading-relaxed"></p>
+                
+                <div id="options-list" class="space-y-3">
+                    <!-- Options injected here -->
+                </div>
+            </div>
+
+            <!-- Feedback Section (Hidden by default) -->
+            <div id="feedback-section" class="mt-8 hidden border-t pt-6">
+                <div id="result-badge" class="mb-4 inline-flex items-center px-4 py-2 rounded-lg font-bold"></div>
+                
+                <div class="bg-slate-50 rounded-xl p-5 border border-slate-100">
+                    <h4 class="text-sm font-bold text-slate-900 mb-4 uppercase tracking-widest">Gabarito Comentado</h4>
+                    <div id="explanation-content" class="space-y-4 text-sm leading-relaxed text-slate-700">
+                        <!-- Detailed explanation injected here -->
+                    </div>
+                </div>
+
+                <button id="next-btn" class="mt-6 w-full bg-indigo-600 hover:bg-indigo-700 text-white font-bold py-3 px-6 rounded-lg transition-colors shadow-lg">
+                    Próxima Questão
+                </button>
+            </div>
+        </div>
+
+        <!-- Result Screen (Hidden) -->
+        <div id="result-screen" class="hidden bg-white rounded-xl shadow-xl p-10 text-center border border-slate-200">
+            <div class="mb-6 text-6xl">🎓</div>
+            <h2 class="text-3xl font-bold text-slate-900 mb-2">Simulado Concluído!</h2>
+            <p class="text-slate-600 mb-6">Confira o seu desempenho nas Eczematoses:</p>
+            
+            <div class="flex justify-center items-center gap-8 mb-8">
+                <div class="text-center">
+                    <span class="block text-4xl font-bold text-indigo-600" id="final-score">0</span>
+                    <span class="text-xs uppercase text-slate-400 font-bold">Acertos</span>
+                </div>
+                <div class="text-center border-l border-slate-200 pl-8">
+                    <span class="block text-4xl font-bold text-slate-800" id="final-percent">0%</span>
+                    <span class="text-xs uppercase text-slate-400 font-bold">Aproveitamento</span>
+                </div>
+            </div>
+
+            <button onclick="location.reload()" class="bg-indigo-600 hover:bg-indigo-700 text-white font-bold py-3 px-8 rounded-lg transition-colors">
+                Reiniciar Simulado
+            </button>
+        </div>
+    </main>
+
+    <script>
+        const quizData = [
+            // BLOCO 1
+            {
+                category: "Dermatites de Contato",
+                question: "Um operário da construção civil, 45 anos, apresenta quadro de prurido intenso e lesões eczematosas crônicas no dorso das mãos e punhos, que pioram durante a semana de trabalho. O exame físico revela placas eritematosas, infiltradas, com áreas de liquenificação e fissuras. Qual a conduta diagnóstica mais adequada e o provável mecanismo fisiopatológico envolvido?",
+                options: [
+                    "Realizar teste de contato (Patch Test); Hipersensibilidade mediada por células T (Tipo IV).",
+                    "Realizar Prick Test; Reação mediada por IgE com desgranulação de mastócitos.",
+                    "Realizar biópsia cutânea; Dano direto à barreira cutânea por substâncias alcalinas.",
+                    "Prescrever corticoide sistêmico e observar; Reação de hipersensibilidade imediata (Tipo I).",
+                    "Solicitar dosagem de IgE específica; Ativação do sistema complemento via clássica."
+                ],
+                correct: 0,
+                explanations: [
+                    "<strong>CORRETA (A):</strong> O quadro de eczema crônico/ocupacional sugere DCA. O teste de contato identifica o alérgeno, e a fisiopatologia é a Hipersensibilidade Tipo IV.",
+                    "<strong>INCORRETA (B):</strong> Prick Test é para alergias imediatas (Tipo I), como urticária ou rinite.",
+                    "<strong>INCORRETA (C):</strong> Embora a biópsia ajude, o Patch Test é o padrão para contato. O enunciado sugere sensibilização.",
+                    "<strong>INCORRETA (D):</strong> Corticoide sistêmico não é conduta diagnóstica e o mecanismo descrito é o da Tipo I.",
+                    "<strong>INCORRETA (E):</strong> IgE não media a dermatite de contato alérgica clássica."
+                ]
+            },
+            {
+                category: "Dermatites de Contato",
+                question: "Uma mãe leva seu bebê de 7 meses ao pediatra queixando-se de vermelhidão na área das fraldas. O médico observa placas eritematosas brilhantes que poupam o fundo das dobras inguinais. A mãe relata que o bebê tem permanecido períodos mais longos com a mesma fralda. Sobre este quadro, é correto afirmar:",
+                options: [
+                    "Trata-se de uma reação de hipersensibilidade tipo IV contra componentes do material da fralda.",
+                    "O mecanismo principal é o dano à barreira cutânea causado pelo contato prolongado com urina e fezes.",
+                    "O diagnóstico deve ser confirmado obrigatoriamente por teste de contato (Patch Test).",
+                    "A presença de pústulas satélites é a característica patognomônica dessa dermatite irritativa pura.",
+                    "O tratamento padrão exige o uso de corticoides de alta potência em veículo pomada."
+                ],
+                correct: 1,
+                explanations: [
+                    "<strong>INCORRETA (A):</strong> A dermatite de fraldas clássica é irritativa, não alérgica.",
+                    "<strong>CORRETA (B):</strong> O contato prolongado com excretas quebra a barreira cutânea (DCI).",
+                    "<strong>INCORRETA (C):</strong> O diagnóstico de DCI é clínico (anamnese + exame físico).",
+                    "<strong>INCORRETA (D):</strong> Pústulas satélites sugerem candidíase secundária, não são patognomônicas da DCI.",
+                    "<strong>INCORRETA (E):</strong> Evitam-se corticoides de alta potência em áreas de fralda devido à alta absorção oclusiva."
+                ]
+            },
+            {
+                category: "Dermatites de Contato",
+                question: "Uma paciente de 28 anos apresenta eritema e vesiculação no dorso das mãos e face lateral do pescoço poucas horas após um passeio na praia. Ela relata ter manuseado limões antes da exposição solar. O quadro evoluiu com hiperpigmentação residual. Assinale a correta sobre a etiopatogenia:",
+                options: [
+                    "Trata-se de uma reação fotoalérgica mediada por linfócitos T de memória.",
+                    "É uma reação fototóxica causada por furocoumarinas, que não depende de sensibilização prévia.",
+                    "A condição exige obrigatoriamente uma segunda exposição ao agente para que as lesões surjam.",
+                    "O mecanismo envolve a alteração da estrutura química do alérgeno pela luz UV, gerando resposta imune.",
+                    "O quadro é classificado como uma dermatite atópica desencadeada por fatores ambientais."
+                ],
+                correct: 1,
+                explanations: [
+                    "<strong>INCORRETA (A):</strong> A fitofotodermatose (limão) é fototóxica, não alérgica.",
+                    "<strong>CORRETA (B):</strong> Ocorre por dano direto quando a luz ativa a furocoumarina. Qualquer pessoa pode desenvolver.",
+                    "<strong>INCORRETA (C):</strong> Por ser fototóxica (DCI), pode ocorrer logo na primeira exposição.",
+                    "<strong>INCORRETA (D):</strong> Este é o mecanismo da fotoalergia (DAC), não da fitofotodermatose.",
+                    "<strong>INCORRETA (E):</strong> Trata-se de dermatite de contato, não atópica."
+                ]
+            },
+            {
+                category: "Dermatites de Contato",
+                question: "Diferenciar a Dermatite de Contato Alérgica (DCA) da Dermatite de Contato por Irritante Primário (DCI) é fundamental. Sobre essas entidades, assinale a afirmação correta:",
+                options: [
+                    "A DCI ocorre apenas em indivíduos geneticamente predispostos após sensibilização.",
+                    "A DCA tende a surgir minutos após o contato, enquanto a DCI leva dias.",
+                    "Na DCA, a reexposição ao alérgeno ativa a memória imunológica, podendo gerar inflamação.",
+                    "A DCI é causada por substâncias que danificam diretamente a barreira, sem ativação imunológica primária.",
+                    "O teste de contato (Patch Test) é o padrão-ouro para o diagnóstico de DCI ocupacional."
+                ],
+                correct: 3,
+                explanations: [
+                    "<strong>INCORRETA (A):</strong> Qualquer pessoa pode ter DCI se o irritante for forte o suficiente.",
+                    "<strong>INCORRETA (B):</strong> A DCI pode ser imediata; a DCA requer dias para a resposta imune celular.",
+                    "<strong>INCORRETA (C):</strong> Embora correta sobre a memória, a DCA é local. A alternativa D define melhor a DCI conforme o pedido de diferenciação.",
+                    "<strong>CORRETA (D):</strong> A DCI é um dano físico-químico direto à barreira cutânea.",
+                    "<strong>INCORRETA (E):</strong> Patch Test é para DCA. Na DCI ele costuma ser negativo."
+                ]
+            },
+            {
+                category: "Dermatites de Contato",
+                question: "Paciente usa prometazina tópica e, após sol, desenvolve eczema onde aplicou o produto. O médico suspeita de Dermatite de Contato Fotoalérgica. Qual a principal diferença para a Fototóxica?",
+                options: [
+                    "A fotoalérgica ocorre em qualquer pessoa no primeiro contato, se a dose for alta.",
+                    "A fototóxica é mediada por células T e requer latência para sensibilização.",
+                    "Na fotoalérgica, a luz UV altera o agente para que ele se torne um alérgeno e induza resposta imune.",
+                    "A fototóxica causa lesões apenas em áreas cobertas por proteção.",
+                    "Ambas possuem o mesmo mecanismo, diferenciando-se apenas pelo tempo de aparecimento."
+                ],
+                correct: 2,
+                explanations: [
+                    "<strong>INCORRETA (A):</strong> Isso descreve a Fototóxica.",
+                    "<strong>INCORRETA (B):</strong> A fototóxica não requer sensibilização imune.",
+                    "<strong>CORRETA (C):</strong> Na fotoalergia, a luz transforma a substância em um hapteno capaz de gerar resposta imune.",
+                    "<strong>INCORRETA (D):</strong> Ocorrem em áreas expostas.",
+                    "<strong>INCORRETA (E):</strong> Mecanismos são distintos (um imune, outro tóxico direto)."
+                ]
+            },
+            {
+                category: "Dermatites de Contato",
+                question: "Sobre a escolha do veículo do corticoide na terapêutica dermatológica, analise as proposições:",
+                options: [
+                    "Em lesões agudas e exsudativas, o veículo pomada é o mais indicado pelo efeito oclusivo.",
+                    "Para tratar eczema crônico e liquenificado, a loção é preferível por ser mais fluida.",
+                    "O creme é uma emulsão equilibrada, sendo ideal para dermatoses em áreas intertriginosas.",
+                    "De acordo com a máxima 'semelhante trata semelhante', deve-se usar pomada em lesão úmida.",
+                    "A loção é contraindicada em áreas pilosas devido à baixa absorção."
+                ],
+                correct: 2,
+                explanations: [
+                    "<strong>INCORRETA (A):</strong> Lesões úmidas pedem loções (água com água).",
+                    "<strong>INCORRETA (B):</strong> Lesões crônicas pedem pomadas (seco com oleoso) para penetração.",
+                    "<strong>CORRETA (C):</strong> O creme é versátil, absorção intermediária e ideal para dobras.",
+                    "<strong>INCORRETA (D):</strong> A regra diz: agudo (úmido) trata com loção (aquoso).",
+                    "<strong>INCORRETA (E):</strong> Loções são ideais para couro cabeludo e áreas pilosas."
+                ]
+            },
+
+            // BLOCO 2
+            {
+                category: "Disidrose e Estase",
+                question: "Paciente, 35 anos, apresenta vesículas profundas ('grãos de sagu') em faces laterais dos dedos e palmas. Lesões pruriginosas que evoluem para descamação. Qual o diagnóstico?",
+                options: [
+                    "Eczema de estase; associado a varizes de membros inferiores.",
+                    "Eczema disidrótico; pode ter associação com dermatite atópica ou fatores emocionais.",
+                    "Dermatite de contato irritativa; associada exclusivamente ao uso de produtos de limpeza.",
+                    "Farmacodermia; associada ao uso crônico de AINEs.",
+                    "Escabiose clássica; diagnosticada por sulcos lineares interdigitais."
+                ],
+                correct: 1,
+                explanations: [
+                    "<strong>INCORRETA (A):</strong> Estase ocorre nas pernas por insuficiência venosa.",
+                    "<strong>CORRETA (B):</strong> Descrição clássica de disidrose palmoplantar com os gatilhos citados no PDF.",
+                    "<strong>INCORRETA (C):</strong> Localização e vesículas profundas são típicas de disidrose.",
+                    "<strong>INCORRETA (D):</strong> Sem histórico ou padrão de farmacodermia.",
+                    "<strong>INCORRETA (E):</strong> Escabiose tem pápulas e túneis, não vesículas profundas recorrentes."
+                ]
+            },
+            {
+                category: "Disidrose e Estase",
+                question: "Sobre a fisiopatologia do Eczema de Estase, assinale a alternativa correta:",
+                options: [
+                    "Hipertensão venosa → extravasamento de hemácias → depósito de hemossiderina → inflamação pericapilar.",
+                    "Incompetência valvar → hipóxia tecidual primária → mutação no gene da filagrina → eczema.",
+                    "Obstrução arterial → isquemia → necrose de queratinócitos → liberação de citocinas Th2.",
+                    "Infecção bacteriana secundária → ativação de superantígenos → disfunção da barreira.",
+                    "Estase linfática pura → fibrose dérmica → ativação de linfócitos Th17 → liquenificação."
+                ],
+                correct: 0,
+                explanations: [
+                    "<strong>CORRETA (A):</strong> Sequência clássica do espectro da insuficiência venosa crônica.",
+                    "<strong>INCORRETA (B):</strong> Filagrina refere-se à Dermatite Atópica.",
+                    "<strong>INCORRETA (C):</strong> Patologia é venosa, não arterial.",
+                    "<strong>INCORRETA (D):</strong> Base é hipertensão venosa, não infecção primária.",
+                    "<strong>INCORRETA (E):</strong> A estase é venosa com extravasamento plasmático e de eritrócitos."
+                ]
+            },
+            {
+                category: "Disidrose e Estase",
+                question: "Idoso apresenta hiperpigmentação e descamação supramaleolar medial, edema e varizes. Qual a orientação fundamental?",
+                options: [
+                    "O tratamento deve focar exclusivamente no uso de pomadas de corticoides potentes.",
+                    "A base do tratamento é a resolução ou controle da insuficiência venosa crônica.",
+                    "Deve-se prescrever antibioticoterapia sistêmica preventiva para evitar fibrose.",
+                    "O uso de loções hidratantes é suficiente, pois a causa primária é a xerose senil.",
+                    "A compressão elástica é contraindicada, pois pode agravar o eczema por atrito."
+                ],
+                correct: 1,
+                explanations: [
+                    "<strong>INCORRETA (A):</strong> Corticoide trata o sintoma, não a causa.",
+                    "<strong>CORRETA (B):</strong> Sem resolver a causa base (estase), o eczema sempre retornará.",
+                    "<strong>INCORRETA (C):</strong> Antibióticos apenas se houver infecção secundária clara.",
+                    "<strong>INCORRETA (D):</strong> Causa é a hipertensão venosa.",
+                    "<strong>INCORRETA (E):</strong> Compressão é pilar do tratamento da insuficiência venosa."
+                ]
+            },
+            {
+                category: "Disidrose e Estase",
+                question: "No Eczema Disidrótico, quais condições podem atuar como gatilhos ou fatores de piora?",
+                options: [
+                    "Apenas contato com níquel e cimento.",
+                    "Fatores emocionais, infecções fúngicas ou bacterianas e escabiose.",
+                    "Incompetência de veias profundas e hipertensão venosa.",
+                    "Mutação confirmada no gene da filagrina em todos os casos.",
+                    "Exposição solar direta e substâncias fotossensibilizantes."
+                ],
+                correct: 1,
+                explanations: [
+                    "<strong>INCORRETA (A):</strong> São causas de dermatite de contato.",
+                    "<strong>CORRETA (B):</strong> O PDF lista esses fatores como potenciais agravantes da disidrose.",
+                    "<strong>INCORRETA (C):</strong> Isso define o eczema de estase.",
+                    "<strong>INCORRETA (D):</strong> Filagrina é marcador de Dermatite Atópica.",
+                    "<strong>INCORRETA (E):</strong> Define fotodermatoses."
+                ]
+            },
+            {
+                category: "Disidrose e Estase",
+                question: "A presença de púrpuras em eczema de membros inferiores com varizes é explicada por:",
+                options: [
+                    "Deficiência de vitamina C comum nesses pacientes.",
+                    "Extravasamento de eritrócitos devido à pressão venosa elevada e fragilidade capilar.",
+                    "Reação de hipersensibilidade tipo I mediada por complexos imunes.",
+                    "Invasão de S. aureus na derme profunda causando vasculite.",
+                    "Efeito colateral sistêmico do uso prolongado de corticoides tópicos."
+                ],
+                correct: 1,
+                explanations: [
+                    "<strong>INCORRETA (A):</strong> Púrpura aqui é mecânica/inflamatória por estase.",
+                    "<strong>CORRETA (B):</strong> Alta pressão hidrostática 'empurra' hemácias para o interstício.",
+                    "<strong>INCORRETA (C):</strong> Não é reação anafilática.",
+                    "<strong>INCORRETA (D):</strong> Inflamação por estase, não vasculite bacteriana.",
+                    "<strong>INCORRETA (E):</strong> Corticoides causam atrofia, mas a púrpura da estase é pela doença venosa."
+                ]
+            },
+            {
+                category: "Disidrose e Estase",
+                question: "Sobre as fases do eczema e a escolha do veículo, assinale a correta:",
+                options: [
+                    "No eczema de estase agudizado (exsudativo), o uso de pomadas é preferível.",
+                    "O eczema disidrótico na fase de descamação beneficia-se de veículos oleosos (pomadas).",
+                    "O uso de loções é indicado para lesões liquenificadas e secas para penetração.",
+                    "Compressas úmidas são contraindicadas na fase aguda da estase para evitar maceração.",
+                    "O veículo creme nunca deve ser utilizado em dermatoses subagudas."
+                ],
+                correct: 1,
+                explanations: [
+                    "<strong>INCORRETA (A):</strong> Pomada em exsudação abafa e piora.",
+                    "<strong>CORRETA (B):</strong> Fase crônica/descamativa pede hidratação e oclusão da pomada.",
+                    "<strong>INCORRETA (C):</strong> Pomada penetra melhor em áreas espessas/secas.",
+                    "<strong>INCORRETA (D):</strong> Compressas são padrão na fase aguda exsudativa.",
+                    "<strong>INCORRETA (E):</strong> Creme é ideal para fases subagudas."
+                ]
+            },
+
+            // BLOCO 3
+            {
+                category: "Dermatite Atópica",
+                question: "Lactente, 4 meses, placas eritemato-exsudativas em bochechas e couro cabeludo. Qual o diagnóstico e padrão imune?",
+                options: [
+                    "Dermatite Seborreica; resposta Th1 mediada por INF-gama.",
+                    "Dermatite Atópica infantil; resposta Th2 (IL-4, IL-5 e IL-13).",
+                    "Psoríase gutata; resposta Th17 com produção de IL-17.",
+                    "Impetigo bolhoso; resposta mediada por toxinas estafilocócicas.",
+                    "Dermatite Atópica juvenil; resposta Th1 com liquenificação."
+                ],
+                correct: 1,
+                explanations: [
+                    "<strong>INCORRETA (A):</strong> Seborreica atinge sulco nasolabial e é Th1/fungo.",
+                    "<strong>CORRETA (B):</strong> Localização típica do lactente e mecanismo Th2 citados no PDF.",
+                    "<strong>INCORRETA (C):</strong> Psoríase tem escamas prateadas e é Th17.",
+                    "<strong>INCORRETA (D):</strong> Impetigo é infecção secundária.",
+                    "<strong>INCORRETA (E):</strong> Juvenil foca em dobras, não na face bochecha."
+                ]
+            },
+            {
+                category: "Dermatite Atópica",
+                question: "Sobre a 'Marcha Atópica', qual a ordem comum de aparecimento das manifestações?",
+                options: [
+                    "Asma → Rinite → Dermatite Atópica.",
+                    "Rinite → Dermatite Atópica → Asma.",
+                    "Dermatite Atópica → Asma → Rinite.",
+                    "Asma → Dermatite Atópica → Rinite.",
+                    "Dermatite Atópica → Rinite → Urticária Crônica."
+                ],
+                correct: 2,
+                explanations: [
+                    "<strong>INCORRETA (A):</strong> DA costuma ser a primeira manifestação.",
+                    "<strong>INCORRETA (B):</strong> Rinite vem depois do quadro cutâneo.",
+                    "<strong>CORRETA (C):</strong> Sequência clássica: pele, depois pulmão, depois nariz.",
+                    "<strong>INCORRETA (D):</strong> DA é geralmente a 'porta de entrada'.",
+                    "<strong>INCORRETA (E):</strong> Urticária não compõe a tríade clássica da marcha."
+                ]
+            },
+            {
+                category: "Dermatite Atópica",
+                question: "Sobre a proteína filagrina na Dermatite Atópica, sua deficiência causa:",
+                options: [
+                    "Aumento da produção de sebo, favorecendo fungos.",
+                    "Redução do pH cutâneo, impedindo S. aureus.",
+                    "Prejuízo da barreira cutânea, levando à perda de água e entrada de alérgenos.",
+                    "Bloqueio da resposta Th2, tornando a pele mais seca.",
+                    "Aumento da espessura do estrato córneo, dificultando absorção."
+                ],
+                correct: 2,
+                explanations: [
+                    "<strong>INCORRETA (A):</strong> Isso é característica de seborreia.",
+                    "<strong>INCORRETA (B):</strong> S. aureus aumenta pela falha da barreira.",
+                    "<strong>CORRETA (C):</strong> Filagrina é o 'cimento' celular. Sem ela, a barreira falha.",
+                    "<strong>INCORRETA (D):</strong> Deficiência de filagrina desencadeia Th2, não bloqueia.",
+                    "<strong>INCORRETA (E):</strong> Causa afinamento; liquenificação é pelo ato de coçar."
+                ]
+            },
+            {
+                category: "Dermatite Atópica",
+                question: "Adolescente, 14 anos, placas liquenificadas em fossas cubitais. Qual conduta do PCDT em caso de falha a tópicos?",
+                options: [
+                    "Iniciar imediatamente dupilumabe para qualquer idade.",
+                    "Introduzir apenas imunossupressores como metotrexato em adultos.",
+                    "Se paciente entre 12-17 anos e houver falha terapêutica, considerar upadacitinibe.",
+                    "Manter apenas corticoides tópicos indefinidamente.",
+                    "Realizar antibioticoterapia contínua preventiva."
+                ],
+                correct: 2,
+                explanations: [
+                    "<strong>INCORRETA (A):</strong> Dupilumabe (SUS) foca em 6 meses a 11 anos.",
+                    "<strong>INCORRETA (B):</strong> Adolescentes também têm opções sistêmicas.",
+                    "<strong>CORRETA (C):</strong> Conforme fluxograma do PCDT para adolescentes de 12 a 17 anos.",
+                    "<strong>INCORRETA (D):</strong> Terapias sistêmicas são indicadas em casos graves/refratários.",
+                    "<strong>INCORRETA (E):</strong> Antibiótico não trata a inflamação base da DA."
+                ]
+            },
+            {
+                category: "Dermatite Atópica",
+                question: "O Eczema Herpético (Erupção de Kaposi) é caracterizado por:",
+                options: [
+                    "Colonização massiva de S. aureus sobre o eczema.",
+                    "Disseminação rápida do vírus Herpes Simples sobre a pele com eczema.",
+                    "Uso de corticoides sistêmicos em altas doses como tratamento de escolha.",
+                    "Ocorrência exclusiva na fase senil da dermatite.",
+                    "Reação alérgica grave ao vírus da varicela."
+                ],
+                correct: 1,
+                explanations: [
+                    "<strong>INCORRETA (A):</strong> Isso seria impetiginização bacteriana.",
+                    "<strong>CORRETA (B):</strong> Falha da barreira facilita a infecção viral disseminada.",
+                    "<strong>INCORRETA (C):</strong> Trata-se com antivirais (Aciclovir).",
+                    "<strong>INCORRETA (D):</strong> Comum em crianças com DA grave.",
+                    "<strong>INCORRETA (E):</strong> É infecção viral direta, não alergia."
+                ]
+            },
+            {
+                category: "Dermatite Atópica",
+                question: "Sobre cuidados gerais com a pele do paciente atópico, assinale a CORRETA:",
+                options: [
+                    "Banhos longos e quentes para hidratar por embebição.",
+                    "Uso de sabonetes alcalinos para neutralizar acidez.",
+                    "Hidratação com emolientes apenas durante crises.",
+                    "Preferir sabonetes do tipo 'syndet' com pH próximo ao fisiológico.",
+                    "Uso de amaciantes para reduzir atrito do tecido."
+                ],
+                correct: 3,
+                explanations: [
+                    "<strong>INCORRETA (A):</strong> Banho deve ser rápido e morno.",
+                    "<strong>INCORRETA (B):</strong> pH deve ser ácido/fisiológico.",
+                    "<strong>INCORRETA (C):</strong> Hidratação deve ser contínua sempre.",
+                    "<strong>CORRETA (D):</strong> Syndets respeitam a barreira lipídica da pele.",
+                    "<strong>INCORRETA (E):</strong> Amaciantes são irritantes; preferir vinagre de álcool."
+                ]
+            }
+        ];
+
+        let currentQuestion = 0;
+        let score = 0;
+
+        const questionText = document.getElementById('question-text');
+        const optionsList = document.getElementById('options-list');
+        const categoryTag = document.getElementById('category-tag');
+        const feedbackSection = document.getElementById('feedback-section');
+        const resultBadge = document.getElementById('result-badge');
+        const explanationContent = document.getElementById('explanation-content');
+        const nextBtn = document.getElementById('next-btn');
+        const progressBar = document.getElementById('progress-bar');
+        const progressText = document.getElementById('progress-text');
+        const scoreText = document.getElementById('score-text');
+
+        function loadQuestion() {
+            const q = quizData[currentQuestion];
+            categoryTag.innerText = q.category;
+            questionText.innerText = q.question;
+            optionsList.innerHTML = '';
+            
+            q.options.forEach((opt, idx) => {
+                const btn = document.createElement('button');
+                btn.className = "option-btn w-full text-left p-4 rounded-lg border-2 border-slate-200 hover:border-indigo-300 hover:bg-indigo-50 transition-all text-slate-700 font-medium";
+                btn.innerHTML = `<span class="inline-block w-6 h-6 mr-3 text-center rounded bg-slate-100 text-xs leading-6 font-bold">${String.fromCharCode(65 + idx)}</span> ${opt}`;
+                btn.onclick = () => checkAnswer(idx);
+                optionsList.appendChild(btn);
+            });
+
+            feedbackSection.classList.add('hidden');
+            progressText.innerText = `Questão ${currentQuestion + 1} de ${quizData.length}`;
+            progressBar.style.width = `${((currentQuestion + 1) / quizData.length) * 100}%`;
+        }
+
+        function checkAnswer(selectedIdx) {
+            const q = quizData[currentQuestion];
+            const buttons = optionsList.querySelectorAll('button');
+            
+            buttons.forEach(btn => btn.disabled = true);
+
+            const isCorrect = selectedIdx === q.correct;
+            
+            if (isCorrect) {
+                score++;
+                buttons[selectedIdx].classList.add('correct');
+                resultBadge.className = "mb-4 inline-flex items-center px-4 py-2 rounded-lg font-bold bg-green-100 text-green-700";
+                resultBadge.innerHTML = "✓ Resposta Correta";
+            } else {
+                buttons[selectedIdx].classList.add('incorrect');
+                buttons[q.correct].classList.add('correct');
+                resultBadge.className = "mb-4 inline-flex items-center px-4 py-2 rounded-lg font-bold bg-red-100 text-red-700";
+                resultBadge.innerHTML = "✕ Resposta Incorreta";
+            }
+
+            scoreText.innerText = `Acertos: ${score}`;
+            
+            explanationContent.innerHTML = q.explanations.map(exp => `<p>${exp}</p>`).join('');
+            feedbackSection.classList.remove('hidden');
+            
+            // Scroll to feedback
+            feedbackSection.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
+        }
+
+        nextBtn.onclick = () => {
+            currentQuestion++;
+            if (currentQuestion < quizData.length) {
+                loadQuestion();
+            } else {
+                showResults();
+            }
+        };
+
+        function showResults() {
+            document.getElementById('quiz-card').classList.add('hidden');
+            document.getElementById('progress-container').classList.add('hidden');
+            const screen = document.getElementById('result-screen');
+            screen.classList.remove('hidden');
+            
+            document.getElementById('final-score').innerText = score;
+            const percent = Math.round((score / quizData.length) * 100);
+            document.getElementById('final-percent').innerText = `${percent}%`;
+        }
+
+        // Init
+        loadQuestion();
+    </script>
+</body>
+</html>
